@@ -21,6 +21,7 @@ int main() {
     double e = GetElapsedTime();
 
     int p = 123;
+    int samples = 1000;
 
     while (pr::NextFrame() == false) {
         if (IsImGuiUsingMouse() == false) {
@@ -35,7 +36,7 @@ int main() {
         DrawGrid(GridAxis::XY, 1.0f, 10, { 128, 128, 128 });
         DrawXYZAxis(1.0f);
 
-        for (int i = 0; i < 128; i++)
+        for (int i = 0; i < samples; i++)
         {
             float x, y;
             sobol::scrambled_sobol_2d(&x, &y, i, p, 178);
@@ -53,6 +54,7 @@ int main() {
         ImGui::Begin("Panel");
         ImGui::Text("fps = %f", GetFrameRate());
         ImGui::InputInt("p", &p);
+        ImGui::InputInt("samples", &samples);
 
         ImGui::End();
 
