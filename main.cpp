@@ -38,7 +38,7 @@ int main() {
         for (int i = 0; i < 128; i++)
         {
             float x, y;
-            sobol::scrambled_sobol_2d(&x, &y, i, p);
+            sobol::scrambled_sobol_2d(&x, &y, i, p, 178);
 
             DrawPoint({ x, y, 0 }, { 255, 255, 255 }, 3);
         }
