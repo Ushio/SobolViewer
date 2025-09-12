@@ -39,7 +39,7 @@ int main() {
         for (int i = 0; i < samples; i++)
         {
             float x, y;
-            sobol::shuffled_sobol_2d(&x, &y, i, p, 178);
+            sobol::shuffled_scrambled_sobol_2d(&x, &y, i, p, 178, 103);
 
             DrawPoint({ x, y, 0 }, { 255, 255, 255 }, 3);
         }
